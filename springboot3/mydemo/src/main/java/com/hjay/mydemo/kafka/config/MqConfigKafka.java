@@ -1,4 +1,4 @@
-package com.hjay.mq.kafka.config;
+package com.hjay.mydemo.kafka.config;
 
 
 import org.apache.kafka.clients.admin.NewTopic;

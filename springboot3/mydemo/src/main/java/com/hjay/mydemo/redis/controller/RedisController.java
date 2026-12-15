@@ -1,15 +1,17 @@
-package com.hjay.nosql.redis.controller;
+package com.hjay.mydemo.redis.controller;
 
-import com.hjay.nosql.redis.entity.Person;
+import com.hjay.mydemo.redis.entity.Person;
+import com.hjay.mydemo.redis.entity.Product;
+import com.hjay.mydemo.redis.service.ProductService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.redis.core.RedisTemplate;
 import org.springframework.data.redis.core.StringRedisTemplate;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.Date;
-import java.util.random.RandomGenerator;
 
 @RestController
 @RequestMapping("/redis")
@@ -42,4 +44,12 @@ public class RedisController {
     }
 
 
+    @Autowired
+    private ProductService productService;
+
+    @GetMapping("/product/get")
+    public Product getProductById(@RequestParam Integer id){
+        Product product = productService.getProductById(id);
+        return product;
+    }
 }

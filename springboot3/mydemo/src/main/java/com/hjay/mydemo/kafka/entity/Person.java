@@ -1,4 +1,4 @@
-package com.hjay.mq.kafka.entity;
+package com.hjay.mydemo.kafka.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

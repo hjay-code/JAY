@@ -1,4 +1,4 @@
-package com.hjay.nosql.redis.entity;
+package com.hjay.mydemo.redis.entity;
 
 import lombok.AllArgsConstructor;
 import lombok.Data;

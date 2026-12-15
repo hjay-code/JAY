@@ -1,6 +1,6 @@
-package com.hjay.mq.kafka.controller;
+package com.hjay.mydemo.kafka.controller;
 
-import com.hjay.mq.kafka.entity.Person;
+import com.hjay.mydemo.kafka.entity.Person;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;

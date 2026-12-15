@@ -1,0 +1,80 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: mydemo
+
+logging:
+  level:
+    # 指定日志级别，可以指定到某一个类或者某一个包
+    com.hjay.mydemo: debug
+
+---
+spring:
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    username: root
+    password: 123456
+    url: jdbc:mysql://localhost:3306/demo?useUnicode=true&characterEncoding=utf-8&serverTimezone=GMT%2b8
+
+
+---
+mybatis-plus:
+  configuration:
+    log-impl: org.apache.ibatis.logging.stdout.StdOutImpl
+
+
+---
+minio:
+  endpoint: http://localhost:9000
+  access-key: GvopMEGqGlWzVvVT0TWJ
+  secret-key: qWtu3NXspbw95OxrX78Tx4dqsx9zLMVabN2SSiYu
+  bucket-name: lease
+
+
+---
+data:
+  redis:
+    host: localhost
+    port: 6379
+#      client-type: lettuce # 客户端类型
+#      lettuce:
+#        pool:
+#          enabled: true # 开启连接池等
+
+
+---
+# kafka
+spring:
+  kafka:
+    # 配置集群
+    bootstrap-servers:
+      - localhost:9092
+
+    producer:
+      value-serializer: org.springframework.kafka.support.serializer.JsonSerializer # value 序列化器
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer # key 序列化器
+
+
+---
+# rabbit
+spring:
+  rabbitmq:
+    host: localhost
+    port: 5670
+    virtual-host: /hellomq
+    username: hjay
+    password: hejie123.
+    listener:
+      simple:
+        prefetch: 1 #
+        # 消费者确认机制
+        acknowledge-mode: none #默认为none,一般都是改成auto
+        # 消费者失败重试机制
+        retry:
+          enabled: true # 开启
+          initial-interval: 1000ms # 初始失败等待时长
+          multiplier: 1 # 下次失败的等待时长倍数
+          max-attempts: 3 # 最大重试次数
+          stateless: true # true 无状态， false 有状态。如果业务中包含事务，这里改为ifalse

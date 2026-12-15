@@ -1,4 +1,4 @@
-package com.hjay.mq.kafka.listeners;
+package com.hjay.mydemo.kafka.listeners;
 
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.springframework.kafka.annotation.KafkaListener;
